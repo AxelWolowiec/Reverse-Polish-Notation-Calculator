@@ -22,5 +22,9 @@ t_element *debut;
 /*---------------------------------*/
 /* Prototypes des fonctions*/
 /*---------------------------------*/
+t_element *empiler(t_element *sommet, double reel);
+t_element *depiler(t_element *sommet);
+t_element *vider(t_element *sommet);
+void afficher(t_element *sommet);
 
 #endif

@@ -29,7 +29,7 @@ t_element *depiler(t_element *sommet) {
 
         debut = sommet->suivant;
         free(sommet);
-        
+
     } else {
 
         // La pile est vide
@@ -37,4 +37,28 @@ t_element *depiler(t_element *sommet) {
     }
 
     return debut;
+}
+
+/*---------------------------------------------------------------------------------*/
+/* Fonction permettant de vider la pile (en appelant la fonction dépiler())*/
+/* Retourne le nouver 1er élément*/
+/*---------------------------------------------------------------------------------*/
+t_element *vider(t_element *sommet) {
+
+    t_element *actuel = debut;
+
+    while (actuel->suivant != NULL) {
+
+        depiler(actuel);
+
+        actuel = actuel->suivant;   // mise à jour de l'élément actuel à supprimer
+    }
+
+    debut = NULL;
+
+    return debut;
+}
+
+void afficher(t_element *sommet) {
+    
 }
