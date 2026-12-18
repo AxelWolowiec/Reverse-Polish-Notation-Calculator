@@ -17,7 +17,7 @@ typedef struct s_element {
 
 } t_element;
 
-t_element *debut;
+extern t_element *debut;
 
 /*---------------------------------*/
 /* Prototypes des fonctions*/

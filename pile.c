@@ -6,17 +6,17 @@
 /*-----------------------------------------------------------------------------*/
 t_element *empiler(t_element *sommet, double reel) {
 
-    sommet = malloc(sizeof(t_element));
-    if (sommet == NULL) {
+    t_element *nouveau = malloc(sizeof(t_element));
+    if (nouveau == NULL) {
         exit(EXIT_FAILURE);
     }
 
-    sommet->reel = reel;
-    sommet->suivant = NULL;
+    nouveau->reel = reel;
+    nouveau->suivant = sommet;
 
-    debut = sommet;     // Debut de la pile
+    debut = nouveau;
 
-    return debut;
+    return debut;     // Retourne le début de la pile
 }
 
 /*--------------------------------------------------------------------------*/
@@ -25,33 +25,31 @@ t_element *empiler(t_element *sommet, double reel) {
 /*--------------------------------------------------------------------------*/
 t_element *depiler(t_element *sommet) {
 
-    if(debut != NULL) {
+    // La pile est vide
+    if(sommet == NULL) {
 
-        debut = sommet->suivant;
-        free(sommet);
-
-    } else {
-
-        // La pile est vide
         debut = NULL;
-    }
+        return NULL;
+    } 
+    
+    // On supprime l'élément
+    t_element *suppr = sommet->suivant;
+    free(sommet);
 
+    debut = suppr;
     return debut;
 }
 
 /*---------------------------------------------------------------------------------*/
 /* Fonction permettant de vider la pile (en appelant la fonction dépiler())*/
-/* Retourne le nouver 1er élément*/
+/* Retourne le nouver 1er élément (NULL)*/
 /*---------------------------------------------------------------------------------*/
 t_element *vider(t_element *sommet) {
 
-    t_element *actuel = debut;
+    // On supprime le premier élément tant qu'il y en a
+    while (debut != NULL) {
 
-    while (actuel->suivant != NULL) {
-
-        depiler(actuel);
-
-        actuel = actuel->suivant;   // mise à jour de l'élément actuel à supprimer
+        debut = depiler(debut);
     }
 
     debut = NULL;
@@ -60,5 +58,14 @@ t_element *vider(t_element *sommet) {
 }
 
 void afficher(t_element *sommet) {
-    
+
+    printf("Pile :\n");
+
+    // Tant qu'il y a un élément, on affiche sa valeur
+    t_element *actuel = debut;
+    while (actuel){
+
+        printf("\t%.2lf\n", actuel->reel);
+        actuel = actuel->suivant;
+    }
 }
