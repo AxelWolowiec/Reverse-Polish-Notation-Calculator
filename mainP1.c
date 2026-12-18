@@ -1,3 +1,17 @@
+/*-------------------------------------------------------------------------*/
+//
+/*      ----=== TP-7 Liste Chaînée + Allocation Dynamique ===----*/
+//
+//
+// Fichier mainP1.c
+// Date : 18 décembre 2026
+// Auteur : Axel WOLOWIEC
+//
+// Compilation avec la commande make 
+// Adapter le makefile en fonction du mainP_.c à utiliser
+//
+/*-------------------------------------------------------------------------*/
+
 #include "pile.h"
 
 t_element *debut = NULL;

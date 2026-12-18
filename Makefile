@@ -5,16 +5,16 @@ CC = gcc
 CCFLAGS = -Wall
 
 # fichiers du projet
-SRC = mainP1.c pile.c
+SRC = mainP2.c pile.c
 OBJ = $(SRC:.c=.o)
-EXEC = P1
+EXEC = P2
 
 
 # règle initiale
 all: $(EXEC)
 
 # dépendance des .h
-mainP1.o: pile.h
+mainP2.o: pile.h
 pile.o: pile.h
 # règles de compilation
 %.o: %.c
