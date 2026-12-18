@@ -65,7 +65,7 @@ void afficher(t_element *sommet) {
     t_element *actuel = debut;
     while (actuel){
 
-        printf("\t%.2lf\n", actuel->reel);
+        printf("\t%lf\n", actuel->reel);
         actuel = actuel->suivant;
     }
 }

@@ -13,6 +13,7 @@
 /*-------------------------------------------------------------------------*/
 
 #include "pile.h"
+#include <string.h>
 
 t_element *debut = NULL;
 
@@ -20,11 +21,29 @@ int main() {
 
     t_element *element = debut;
 
-    char *op;
+    char op[128];
     char *p;
+    double val;
 
     printf("Entrez une opération sous la forme RPN (Reverse Polish Notation).\n");
     printf("Tapez \"EXIT\" à la fin de l'opération.\n\n");
+
+    while (scanf("%s", op) != 0) {
+
+        if (strcmp(op, "EXIT") == 0) break;
+
+        val = strtod(op, &p);
+        
+        if (*p == '\0') {
+
+            element = empiler(element, val);
+            element = debut;
+        }
+    }
+
+    afficher(element);
+
+    debut = vider(element);
 
     return 0;
 }
