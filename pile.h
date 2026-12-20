@@ -25,6 +25,8 @@ extern t_element *debut;
 t_element *empiler(t_element *sommet, double reel);
 t_element *depiler(t_element *sommet);
 t_element *vider(t_element *sommet);
+t_element* dupliquer(t_element* sommet);
+t_element *echanger(t_element *sommet);
 void afficher(t_element *sommet);
 
 #endif

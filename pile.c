@@ -57,9 +57,38 @@ t_element *vider(t_element *sommet) {
     return debut;
 }
 
+/*---------------------------------------------------------------------------------*/
+/* Fonction permettant de dupliquer le premier élément de la liste*/
+/* Retourne le nouver 1er élément*/
+/*---------------------------------------------------------------------------------*/
+t_element* dupliquer(t_element* sommet) {
+
+    t_element *duplicate = sommet;
+    
+    duplicate = empiler(duplicate, sommet->reel);
+
+    debut = duplicate;
+    return debut;
+}
+
+/*---------------------------------------------------------------------------------*/
+/* Fonction permettant d'echanger les 2 premières valeurs de la pile*/
+/* Retourne le nouver 1er élément*/
+/*---------------------------------------------------------------------------------*/
+t_element *echanger(t_element *sommet) {
+
+    double swap = sommet->reel;
+
+    sommet->reel = sommet->suivant->reel;
+    sommet->suivant->reel = swap;
+
+    return sommet;
+}
+
+
 void afficher(t_element *sommet) {
 
-    printf("Pile :\n");
+    printf("\nPile :\n");
 
     // Tant qu'il y a un élément, on affiche sa valeur
     t_element *actuel = debut;
