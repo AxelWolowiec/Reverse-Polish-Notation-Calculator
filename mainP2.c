@@ -4,7 +4,7 @@
 //
 //
 // Fichier mainP2.c
-// Date : 18 décembre 2026
+// Date : 20 décembre 2026
 // Auteur : Axel WOLOWIEC
 //
 // Compilation avec la commande make 
